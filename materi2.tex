@@ -1,0 +1,260 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{mdframed}
+
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+% Kotak untuk "Kenapa belajar ini?"
+\newmdenv[
+  linecolor=blue!70!black,
+  linewidth=2pt,
+  backgroundcolor=blue!5,
+  frametitle={Kenapa Belajar Ini?},
+  frametitlerule=true,
+  frametitlebackgroundcolor=blue!10,
+  innertopmargin=10pt,
+]{motivasi}
+
+% Kotak untuk contoh soal
+\newmdenv[
+  linecolor=green!70!black,
+  linewidth=2pt,
+  backgroundcolor=green!5,
+  frametitle={Contoh Soal \& Pembahasan},
+  frametitlerule=true,
+  frametitlebackgroundcolor=green!10,
+  innertopmargin=10pt,
+]{contoh}
+
+\title{\textbf{Modul Aljabar Linear: Sesuai Silabus Perkuliahan}}
+\author{Panduan Lengkap untuk Mahasiswa Baru}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Sistem Persamaan Linear (SPL) dan Matriks}
+
+\subsection{Konsep Dasar}
+Sistem Persamaan Linear (SPL) adalah jalan masuk kita ke Aljabar Linear. Ini tentang menyelesaikan banyak persamaan secara bersamaan. Bayangkan kamu punya data penjualan ribuan barang di ratusan toko, dan kamu ingin mencari pola harganya. Itu SPL raksasa!
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Untuk menyelesaikan masalah variabel banyak (multivariat) secara efisien. Komputer grafis, , *machine learning*, dan optimasi bisnis, semuanya bergantung pada penyelesaian SPL yang cepat.
+\end{motivasi}
+
+\subsection{Matriks dan Operasi Baris Elementer}
+Kita menggunakan matriks untuk "membungkus" persamaan-persamaan itu agar rapi.
+Contoh SPL:
+$$
+\begin{cases}
+2x + y = 5 \\
+x + 3y = 7.5
+\end{cases}
+\quad \xrightarrow{\text{Matriks}} \quad
+\begin{bmatrix}
+2 & 1 & 5 \\
+1 & 3 & 7.5
+\end{bmatrix}
+$$
+
+\subsection{Contoh Soal: Eliminasi Gauss}
+Selesaikan SPL di atas dengan metode eliminasi.
+
+\begin{contoh}
+\textbf{Langkah 1: Matriks Awal}
+$$ \begin{bmatrix} 2 & 1 & | & 5 \\ 1 & 3 & | & 7.5 \end{bmatrix} $$
+
+\textbf{Langkah 2: Tukar Baris (supaya pivot 1 di atas)}
+$R_1 \leftrightarrow R_2$:
+$$ \begin{bmatrix} 1 & 3 & | & 7.5 \\ 2 & 1 & | & 5 \end{bmatrix} $$
+
+\textbf{Langkah 3: Nol-kan bawah pivot}
+$R_2 \leftarrow R_2 - 2R_1$:
+$$ \begin{bmatrix} 1 & 3 & | & 7.5 \\ 0 & -5 & | & -10 \end{bmatrix} $$
+
+\textbf{Langkah 4: Substitusi Balik}
+Dari baris 2: $-5y = -10 \Rightarrow y = 2$.
+Dari baris 1: $x + 3(2) = 7.5 \Rightarrow x = 1.5$.
+\end{contoh}
+
+\newpage
+\section{Determinan}
+
+\subsection{Konsep Dasar}
+Determinan adalah sebuah angka spesial yang bisa kita hitung dari matriks persegi. Angka ini memberi tahu kita apakah matriks tersebut "sehat" (punya invers) atau "sakit" (singular/tidak punya invers).
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Mengecek keberadaan solusi unik. Jika determinan $\neq 0$, sistem pasti punya satu solusi yang jelas. Jika determinan $= 0$, sistem mungkin tidak punya solusi atau punya banyak solusi tak hingga.
+\end{motivasi}
+
+\subsection{Contoh Soal: Determinan 2x2}
+Hitung determinan $A = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$.
+
+\begin{contoh}
+Rumus: $\text{det}(A) = ad - bc$.
+$$ \text{det}(A) = (2)(3) - (1)(1) = 6 - 1 = 5 $$
+Karena hasilnya 5 (bukan 0), matriks ini punya invers.
+\end{contoh}
+
+\newpage
+\section{Euclidean Vector Spaces (Ruang Vektor Euclidean)}
+
+\subsection{Konsep Dasar}
+Ini adalah ruang vektor yang "biasa" kita kenal, seperti $\mathbb{R}^2$ (bidang datar) atau $\mathbb{R}^3$ (ruang 3D), tapi diperluas ke $\mathbb{R}^n$. Di sini konsep jarak (panjang) dan sudut masih sangat intuitif.
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Bekerja dengan data dimensi tinggi. Misalnya, data pelanggan (umur, gaji, pengeluaran, jumlah anak) bisa dianggap sebagai vektor di $\mathbb{R}^4$. Kita bisa menghitung "jarak" antar pelanggan untuk melihat kemiripan mereka.
+\end{motivasi}
+
+\subsection{Contoh Soal: Panjang Vektor (Norm)}
+Hitung panjang vektor $u = (3, 4)$.
+
+\begin{contoh}
+$$ \|u\| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5 $$
+\end{contoh}
+
+\newpage
+\section{General Vector Spaces (Ruang Vektor Umum)}
+
+\subsection{Konsep Dasar}
+Ternyata, "vektor" dalam matematika tidak harus berupa panah. Apa pun yang bisa dijumlahkan dan dikalikan skalar dengan aturan tertentu (aksioma ruang vektor) adalah vektor. Contohnya: Polinomial, Matriks, Fungsi Kontinu.
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Menggeneralisasi metode kita. Kalau kita buktikan suatu teorema untuk "Ruang Vektor", maka teorema itu otomatis berlaku untuk fungsi, sinyal suara, matriks, dan panah-panah biasa. Satu hukum untuk semua!
+\end{motivasi}
+
+\subsection{Aksioma & Subruang}
+Agar suatu himpunan $V$ disebut ruang vektor, harus memenuhi 10 aksioma (tertutup, asosiatif, distributif, dll).
+
+\subsection{Contoh Soal: Kombinasi Linear}
+Apakah vektor $w = (9, 2, 7)$ adalah kombinasi linear dari $u = (1, 2, -1)$ dan $v = (6, 4, 2)$?
+
+\begin{contoh}
+Kita cari skalar $k_1, k_2$ sehingga $w = k_1 u + k_2 v$.
+$$ (9, 2, 7) = k_1(1, 2, -1) + k_2(6, 4, 2) $$
+Sistem persamaannya:
+1) $k_1 + 6k_2 = 9$
+2) $2k_1 + 4k_2 = 2$
+3) $-k_1 + 2k_2 = 7$
+
+Dari persamaan (3) dan (1), kita bisa selesaikan dan cek konsistensinya. Jika ada solusi, maka \textbf{YA}, $w$ adalah kombinasi linear.
+\end{contoh}
+
+\newpage
+\section{Eigenvalues and Eigenvectors (Nilai Eigan dan Vektor Eigen)}
+
+\subsection{Konsep Dasar}
+Saat matriks mengubah vektor (memutar, meregangkan), ada beberapa vektor spesial yang \textit{arahnya tidak berubah}, cuma panjangnya yang berubah. Vektor "keras kepala" ini adalah Vektor Eigen, dan faktor perubahan panjangnya adalah Nilai Eigen.
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Analisis stabilitas dan dinamika sistem. Dipakai di Google PageRank, *Facial Recognition* (Eigenfaces), dan analisis struktur jembatan.
+\end{motivasi}
+
+\subsection{Contoh Soal: Mencari Nilai Eigen}
+Matriks $A = \begin{bmatrix} 1 & 6 \\ 5 & 2 \end{bmatrix}$.
+
+\begin{contoh}
+Persamaan karakteristik: $\text{det}(\lambda I - A) = 0$.
+$$ (\lambda - 1)(\lambda - 2) - 30 = 0 $$
+$$ \lambda^2 - 3\lambda - 28 = 0 $$
+$$ (\lambda - 7)(\lambda + 4) = 0 $$
+Nilai Eigen: $\lambda = 7$ dan $\lambda = -4$.
+\end{contoh}
+
+\newpage
+\section{Inner Product Spaces (Ruang Hasil Kali Dalam)}
+
+\subsection{Konsep Dasar}
+Kita ingin membawa konsep "sudut" dan "tegak lurus" (ortogonal) ke ruang vektor yang aneh-aneh tadi (seperti fungsi). Caranya dengan mendefinisikan "Hasil Kali Dalam" (Inner Product), yang merupakan generalisasi dari Dot Product.
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Memungkinkan aproksimasi terbaik. Misalnya, mendekati fungsi rumit dengan fungsi sederhana (Deret Fourier). Sangat vital di pemrosesan sinyal (audio, gambar).
+\end{motivasi}
+
+\subsection{Contoh Soal: Proyeksi Ortogonal}
+Proyeksikan $u = (2, 2)$ ke $v = (1, 0)$ menggunakan hasil kali dalam standar (dot product).
+
+\begin{contoh}
+$$ \text{proj}_v u = \frac{\langle u, v \rangle}{\langle v, v \rangle} v $$
+$$ \langle u, v \rangle = (2)(1) + (2)(0) = 2 $$
+$$ \langle v, v \rangle = (1)(1) + (0)(0) = 1 $$
+$$ \text{Hasil} = \frac{2}{1} (1, 0) = (2, 0) $$
+\end{contoh}
+
+\newpage
+\section{Diagonalization and Quadratic Forms (Diagonalisasi dan Bentuk Kuadrat)}
+
+\subsection{Diagonalisasi}
+Jika matriks punya cukup banyak vektor eigen, kita bisa mengubahnya menjadi matriks diagonal $D$. Rumusnya $A = PDP^{-1}$. Ini membuat perhitungan pangkat matriks jadi super cepat.
+
+\subsection{Bentuk Kuadrat (Quadratic Forms)}
+Bentuk kuadrat adalah fungsi multivariabel yang setiap sukunya berderajat dua. Contoh: $3x^2 + 2xy + 5y^2$. Ini bisa ditulis dalam bentuk matriks $x^T A x$ dengan $A$ matriks simetris.
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Optimasi dan Geometri. Bentuk kuadrat dipakai untuk menentukan jenis kurva/permukaan (elips, hiperbola, parabola) dan mencari nilai maksimum/minimum dalam kalkulus lanjut.
+\end{motivasi}
+
+\subsection{Contoh Soal: Matriks Bentuk Kuadrat}
+Tulis $Q(x, y) = 2x^2 + 6xy + 5y^2$ dalam bentuk matriks.
+
+\begin{contoh}
+Koefisien $x^2$ masuk ke diagonal (2).
+Koefisien $y^2$ masuk ke diagonal (5).
+Koefisien $xy$ (6) dibagi dua, masuk ke posisi silang non-diagonal (3).
+
+$$ A = \begin{bmatrix} 2 & 3 \\ 3 & 5 \end{bmatrix} $$
+Sehingga $Q(x,y) = \begin{bmatrix} x & y \end{bmatrix} \begin{bmatrix} 2 & 3 \\ 3 & 5 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix}$.
+\end{contoh}
+
+\newpage
+\section{General Linear Transformations (Transformasi Linear Umum)}
+
+\subsection{Konsep Dasar}
+Fungsi yang memetakan satu ruang vektor ke ruang vektor lain sambil mempertahankan struktur ruang vektor (kombinasi linear).
+$T(u + v) = T(u) + T(v)$ dan $T(ku) = k T(u)$.
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Memahami perubahan geometri. Rotasi, refleksi, dilatasi—semuanya adalah transformasi linear. Inti dari manipulasi objek di dunia digital.
+\end{motivasi}
+
+\subsection{Kernel dan Range}
+- \textbf{Kernel}: Himpunan vektor yang dipetakan ke 0.
+- \textbf{Range}: Himpunan semua hasil pemetaan.
+
+\subsection{Contoh Soal: Matriks Transformasi}
+Cari matriks transformasi standar untuk rotasi $90^\circ$ berlawanan jarum jam di $\mathbb{R}^2$.
+
+\begin{contoh}
+Basis standar $e_1 = (1, 0)$ diputar jadi $(0, 1)$.
+Basis standar $e_2 = (0, 1)$ diputar jadi $(-1, 0)$.
+
+Maka kolom matriksnya adalah hasil-hasil itu:
+$$ [T] = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} $$
+Jika kita punya titik $(2, 0)$, setelah diputar:
+$$ \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 2 \end{bmatrix} $$
+Sesuai! Titik $(2,0)$ diputar jadi $(0,2)$.
+\end{contoh}
+
+\end{document}

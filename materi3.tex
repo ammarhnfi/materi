@@ -1,0 +1,222 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{mdframed}
+% \usepackage{tikz} % Removed to avoid missing package error
+
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+% Kotak untuk "Kenapa belajar ini?"
+\newmdenv[
+  linecolor=blue!70!black,
+  linewidth=2pt,
+  backgroundcolor=blue!5,
+  frametitle={Kenapa Belajar Ini?},
+  frametitlerule=true,
+  frametitlebackgroundcolor=blue!10,
+  innertopmargin=10pt,
+]{motivasi}
+
+% Kotak untuk contoh soal
+\newmdenv[
+  linecolor=green!70!black,
+  linewidth=2pt,
+  backgroundcolor=green!5,
+  frametitle={Contoh Soal \& Pembahasan},
+  frametitlerule=true,
+  frametitlebackgroundcolor=green!10,
+  innertopmargin=10pt,
+]{contoh}
+
+\title{\textbf{Modul Teori Probabilitas}}
+\author{Ringkasan Materi Kuliah Lengkap}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Probabilitas (Probabilities)}
+
+\subsection{Pengantar}
+Statistika dan Teori Probabilitas adalah cabang matematika yang berurusan dengan ketidakpastian (\textit{uncertainty}). Teori probabilitas menyediakan dasar logis untuk melakukan inferensi statistik dari data.
+
+\subsection{Ruang Sampel (Sample Spaces)}
+\begin{itemize}
+    \item \textbf{Eksperimen}: Setiap proses atau prosedur yang memiliki lebih dari satu kemungkinan hasil (\textit{outcome}).
+    \item \textbf{Ruang Sampel ($S$)}: Himpunan yang berisi SEMUA kemungkinan hasil dari suatu eksperimen.
+\end{itemize}
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Mendefinisikan "semesta" pembicaraan kita. Tanpa mengetahui semua kemungkinan yang bisa terjadi, kita tidak bisa menghitung peluang terjadinya sesuatu dengan benar.
+\end{motivasi}
+
+\begin{contoh}
+\textbf{Contoh 1: Error pada Software} \\
+Jika kita menghitung jumlah error pada sebuah produk software, ruang sampelnya adalah:
+$$ S = \{0 \text{ error}, 1 \text{ error}, 2 \text{ error}, \dots\} $$
+
+\textbf{Contoh 2: Pembangkit Listrik} \\
+Seorang manajer mengawasi 3 pembangkit listrik. Tiap pembangkit bisa menyala (1) atau mati (0). Ruang sampelnya:
+$$ S = \{(0,0,0), (0,0,1), (0,1,0), (0,1,1), (1,0,0), (1,0,1), (1,1,0), (1,1,1)\} $$
+\end{contoh}
+
+\subsection{Nilai Probabilitas}
+Setiap hasil $O_i$ dalam ruang sampel memiliki nilai probabilitas $P(O_i) = p_i$.
+Syarat wajib:
+\begin{enumerate}
+    \item $0 \le p_i \le 1$ untuk setiap $i$.
+    \item Jumlah semua probabilitas harus 1: $\sum p_i = 1$.
+\end{enumerate}
+
+Jika semua $n$ hasil memiliki kemungkinan yang sama (\textit{equally likely}), maka $p_i = \frac{1}{n}$.
+
+\newpage
+\section{Kejadian (Events)}
+
+\subsection{Definisi Kejadian}
+Kejadian (\textit{Event}) $A$ adalah himpunan bagian (\textit{subset}) dari ruang sampel $S$. Probabilitas kejadian $A$, ditulis $P(A)$, adalah jumlah probabilitas dari semua hasil yang ada di dalam $A$.
+
+\subsection{Komplemen Kejadian}
+Komplemen dari event $A$, ditulis $A'$ atau $A^c$, adalah himpunan semua hasil di ruang sampel yang \textbf{tidak} termasuk dalam $A$.
+$$ P(A') = 1 - P(A) $$
+
+\begin{contoh}
+\textbf{Contoh: Dadu} \\
+Ruang sampel dadu $S = \{1, 2, 3, 4, 5, 6\}$.
+Misal $A = \{ \text{angka genap} \} = \{2, 4, 6\}$. Maka $P(A) = \frac{3}{6} = 0.5$. \\
+Komplemennya $A' = \{ \text{angka ganjil} \} = \{1, 3, 5\}$.
+$$ P(A') = 1 - 0.5 = 0.5 $$
+\end{contoh}
+
+\newpage
+\section{Kombinasi Kejadian}
+
+\subsection{Irisan (Intersection)}
+Irisan dua kejadian $A$ dan $B$, ditulis $A \cap B$, berisi hasil yang \textbf{ada di A DAN ada di B}.
+Ini berarti kedua kejadian terjadi secara bersamaan.
+
+\subsection{Kejadian Saling Lepas (Mutually Exclusive)}
+Dua kejadian $A$ dan $B$ dikatakan saling lepas jika $A \cap B = \emptyset$ (himpunan kosong). Artinya, $A$ dan $B$ tidak bisa terjadi bersamaan.
+Jika saling lepas, maka $P(A \cap B) = 0$.
+
+\subsection{Persatuan (Union)}
+\textbf{Dua Kejadian:}
+Rumus Probabilitas Gabungan untuk $A$ atau $B$:
+$$ P(A \cup B) = P(A) + P(B) - P(A \cap B) $$
+
+\textbf{Tiga Kejadian:}
+Untuk $A, B$, dan $C$:
+$$ P(A \cup B \cup C) = P(A) + P(B) + P(C) $$
+$$ - [P(A \cap B) + P(A \cap C) + P(B \cap C)] $$
+$$ + P(A \cap B \cap C) $$
+
+\begin{contoh}
+\textbf{Contoh: Kualitas TV} \\
+Misal $A = \{ \text{Gagal tes gambar} \}$, $B = \{ \text{Gagal tes fisik} \}$.
+Jika $P(A) = 0.074$, $P(B) = 0.178$, dan $P(A \cap B) = 0.055$.
+Maka peluang TV gagal di gambar ATAU fisik adalah:
+$$ P(A \cup B) = 0.074 + 0.178 - 0.055 = 0.197 $$
+\end{contoh}
+
+\newpage
+\section{Probabilitas Bersyarat (Conditional Probability)}
+
+\subsection{Definisi}
+Probabilitas bersyarat $P(A|B)$ adalah peluang kejadian $A$ terjadi \textbf{diberikan bahwa} kita sudah tahu kejadian $B$ terjadi. Ini adalah cara kita mengupdate keyakinan kita berdasarkan informasi baru.
+Rumusnya:
+$$ P(A|B) = \frac{P(A \cap B)}{P(B)} $$
+dengan syarat $P(B) > 0$.
+
+\begin{motivasi}
+\textbf{Tujuan:}
+Membuat prediksi yang lebih akurat. Peluang hujan hari ini mungkin 30\%. Tapi jika kita \textit{tahu} bahwa langit mendung (Conditional), peluangnya naik jadi 80\%.
+\end{motivasi}
+
+\begin{contoh}
+\textbf{Contoh: Pabrik} \\
+Misal $A = \{ \text{Pabrik X diam} \}$, $P(A) = 0.32$.
+$B = \{ \text{Minimal 2 pabrik menyala} \}$, $P(B) = 0.70$.
+Diketahui irisan $P(A \cap B) = 0.18$.
+Maka peluang Pabrik X diam JIKA diketahui minimal 2 pabrik menyala adalah:
+$$ P(A|B) = \frac{0.18}{0.70} \approx 0.257 $$
+\end{contoh}
+
+\section{Independensi Kejadian}
+
+Dua kejadian $A$ dan $B$ dikatakan \textbf{saling bebas (independent)} jika terjadinya $B$ sama sekali tidak mempengaruhi peluang terjadinya $A$.
+Syarat matematis:
+\begin{enumerate}
+    \item $P(A|B) = P(A)$
+    \item $P(B|A) = P(B)$
+    \item $P(A \cap B) = P(A) \times P(B)$
+\end{enumerate}
+Contoh klasik: Melempar koin dua kali. Hasil lemparan kedua tidak dipengaruhi oleh lemparan pertama.
+
+\newpage
+\section{Pohon Probabilitas & General Multiplication Law}
+
+\subsection{Aturan Perkalian Umum}
+Dari rumus probabilitas bersyarat, kita bisa mencari peluan irisan:
+$$ P(A \cap B) = P(B) P(A|B) $$
+Untuk banyak kejadian:
+$$ P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1) P(A_2|A_1) P(A_3|A_1 \cap A_2) \dots $$
+
+\subsection{Pohon Probabilitas (Probability Trees)}
+Pohon probabilitas memvisualisasikan urutan kejadian.
+\begin{itemize}
+    \item Cabang pertama menunjukkan Probabilitas Prior ($P(A)$).
+    \item Cabang kedua menunjukkan Probabilitas Bersyarat ($P(B|A)$).
+    \item Ujung dahan adalah hasil kali keduanya, yaitu Probabilitas Bersama ($P(A \cap B)$).
+\end{itemize}
+
+\begin{contoh}
+\textbf{Contoh Garansi Mobil:}
+Sebuah mobil bisa berasal dari Pabrik I, II, III, atau IV. Peluang mobil diklaim garansinya ($C$) bergantung pada asalnya.
+misal $P(\text{Pabrik I}) = 0.20$ dan $P(\text{Klaim} | \text{Pabrik I}) = 0.05$.
+Maka peluang mobil itu dari Pabrik I DAN diklaim adalah:
+$$ P(\text{Pabrik I} \cap \text{Klaim}) = 0.20 \times 0.05 = 0.01 $$
+\end{contoh}
+
+\newpage
+\section{Probabilitas Posterior (Teorema Bayes)}
+
+\subsection{Partisi Ruang Sampel}
+Sekumpulan kejadian $A_1, A_2, \dots, A_n$ disebut partisi jika:
+1.  Mereka saling lepas ($A_i \cap A_j = \emptyset$).
+2.  Gabungannya membentuk seluruh ruang sampel ($\cup A_i = S$).
+
+\subsection{Hukum Probabilitas Total}
+Untuk menghitung peluang total kejadian $B$, kita jumlahkan kontribusi dari setiap partisi:
+$$ P(B) = \sum_{i=1}^{n} P(A_i) P(B|A_i) $$
+
+\subsection{Teorema Bayes}
+Digunakan untuk membalikkan kondisi: Jika kita tahu akibatnya ($B$), apa penyebabnya ($A_i$)?
+$$ P(A_k | B) = \frac{P(A_k \cap B)}{P(B)} = \frac{P(A_k)P(B|A_k)}{\sum_{j=1}^{n} P(A_j)P(B|A_j)} $$
+
+\begin{contoh}
+\textbf{Kasus: Deteksi Asal Pabrik} \\
+Lanjut dari contoh mobil. Total peluang klaim $P(\text{Klaim}) = 0.0687$ (telah dihitung dengan Probabilitas Total).
+Jika ada pelanggan datang klaim garansi, berapa peluang mobilnya berasal dari \textbf{Pabrik II}?
+Diketahui $P(\text{Pabrik II}) = 0.24$ dan $P(\text{Klaim}|\text{Pabrik II}) = 0.11$.
+
+\textbf{Jawab:}
+$$ P(\text{Pabrik II} | \text{Klaim}) = \frac{P(\text{Pabrik II}) P(\text{Klaim}|\text{Pabrik II})}{P(\text{Klaim})} $$
+$$ = \frac{0.24 \times 0.11}{0.0687} = \frac{0.0264}{0.0687} \approx 0.384 $$
+Jadi, peluangnya 38.4\% bahwa mobil rusak itu datang dari Pabrik II.
+\end{contoh}
+
+\end{document}

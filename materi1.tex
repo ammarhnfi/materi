@@ -1,0 +1,143 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[bahasa]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{parskip}
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+\title{\textbf{Rangkuman Materi Geometri: Lingkaran}}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Lingkaran}
+\subsection{Luas Lingkaran}
+Luas lingkaran adalah ukuran besar daerah yang dibatasi oleh lingkaran.
+\textbf{Rumus:}
+\begin{equation}
+    L = \pi \times r^2 \quad \text{atau} \quad L = \frac{1}{4} \times \pi \times d^2
+\end{equation}
+\textbf{Keterangan:}
+\begin{itemize}
+    \item $L$ : Luas lingkaran
+    \item $\pi$ : Konstanta phi ($\frac{22}{7}$ atau $3,14$)
+    \item $r$ : Jari-jari lingkaran
+    \item $d$ : Diameter lingkaran ($d = 2r$)
+\end{itemize}
+\subsection{Keliling Lingkaran}
+Keliling lingkaran adalah panjang busur lengkung yang membentuk lingkaran penuh.
+\textbf{Rumus:}
+\begin{equation}
+    K = 2 \times \pi \times r \quad \text{atau} \quad K = \pi \times d
+\end{equation}
+\textbf{Keterangan:}
+\begin{itemize}
+    \item $K$ : Keliling lingkaran
+    \item $\pi$ : Konstanta phi ($\frac{22}{7}$ atau $3,14$)
+    \item $r$ : Jari-jari lingkaran
+    \item $d$ : Diameter lingkaran
+\end{itemize}
+\section{Sudut Pusat \& Panjang Busur}
+\subsection{Sudut Pusat}
+Sudut pusat adalah sudut yang dibentuk oleh dua jari-jari yang berpotongan di titik pusat lingkaran.
+\subsection{Panjang Busur}
+Panjang busur adalah bagian dari keliling lingkaran.
+\textbf{Rumus:}
+\begin{equation}
+    \text{Panjang Busur} = \frac{\alpha}{360^{\circ}} \times K
+\end{equation}
+\begin{equation}
+    \text{Panjang Busur} = \frac{\alpha}{360^{\circ}} \times 2 \pi r
+\end{equation}
+\textbf{Keterangan:}
+\begin{itemize}
+    \item $\alpha$ : Besar sudut pusat ($^{\circ}$)
+    \item $K$ : Keliling lingkaran
+    \item $r$ : Jari-jari lingkaran
+\end{itemize}
+\section{Juring Lingkaran}
+\subsection{Luas Juring}
+Juring adalah daerah di dalam lingkaran yang dibatasi oleh dua jari-jari dan satu busur.
+\textbf{Rumus:}
+\begin{equation}
+    \text{Luas Juring} = \frac{\alpha}{360^{\circ}} \times L
+\end{equation}
+\begin{equation}
+    \text{Luas Juring} = \frac{\alpha}{360^{\circ}} \times \pi r^2
+\end{equation}
+\textbf{Keterangan:}
+\begin{itemize}
+    \item $\alpha$ : Besar sudut pusat ($^{\circ}$)
+    \item $L$ : Luas lingkaran total
+    \item $r$ : Jari-jari lingkaran
+\end{itemize}
+\subsection{Keliling Juring}
+Keliling juring adalah jumlah panjang seluruh sisi yang membatasi juring tersebut.
+\textbf{Rumus:}
+\begin{equation}
+    K_{\text{juring}} = \text{Panjang Busur} + 2r
+\end{equation}
+\textbf{Keterangan:}
+\begin{itemize}
+    \item $K_{\text{juring}}$ : Keliling juring
+    \item $r$ : Jari-jari lingkaran
+\end{itemize}
+\section{Segitiga dalam Lingkaran}
+Pada konteks tembereng, seringkali kita perlu menghitung luas segitiga yang dibentuk oleh dua jari-jari dan tali busur.
+\textbf{Rumus Luas Segitiga (jika diketahui sudut apit):}
+\begin{equation}
+    L_{\triangle} = \frac{1}{2} \times r^2 \times \sin(\alpha)
+\end{equation}
+\textbf{Keterangan:}
+\begin{itemize}
+    \item $L_{\triangle}$ : Luas segitiga
+    \item $r$ : Panjang jari-jari (setara dengan sisi segitiga kaki-kaki)
+    \item $\alpha$ : Besar sudut pusat
+\end{itemize}
+\section{Tembereng}
+\subsection{Luas Tembereng}
+Tembereng adalah daerah yang dibatasi oleh busur dan tali busur.
+\textbf{Rumus:}
+\begin{equation}
+    L_{\text{tembereng}} = L_{\text{juring}} - L_{\triangle}
+\end{equation}
+\textbf{Keterangan:}
+\begin{itemize}
+    \item $L_{\text{tembereng}}$ : Luas tembereng
+    \item $L_{\text{juring}}$ : Luas juring yang bersesuaian
+    \item $L_{\triangle}$ : Luas segitiga yang dibentuk jari-jari dan tali busur
+\end{itemize}
+\subsection{Keliling Tembereng}
+Keliling tembereng terdiri dari panjang busur dan panjang tali busur.
+\textbf{Rumus Panjang Tali Busur (Aturan Kosinus):}
+\begin{equation}
+    \text{Tali Busur} = \sqrt{r^2 + r^2 - 2r^2 \cos(\alpha)} = r\sqrt{2(1 - \cos(\alpha))}
+\end{equation}
+Atau menggunakan setengah sudut:
+\begin{equation}
+    \text{Tali Busur} = 2r \sin\left(\frac{\alpha}{2}\right)
+\end{equation}
+\textbf{Rumus Keliling Tembereng:}
+\begin{equation}
+    K_{\text{tembereng}} = \text{Panjang Busur} + \text{Panjang Tali Busur}
+\end{equation}
+\section{Nilai Sinus dan Cosinus Sudut Istimewa}
+Berikut adalah nilai sinus dan cosinus untuk sudut-sudut istimewa:
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Sudut ($\alpha$)} & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ \\ \hline
+\textbf{$\sin(\alpha)$} & 0 & $\frac{1}{2}$ & $\frac{1}{2}\sqrt{2}$ & $\frac{1}{2}\sqrt{3}$ & 1 \\ \hline
+\textbf{$\cos(\alpha)$} & 1 & $\frac{1}{2}\sqrt{3}$ & $\frac{1}{2}\sqrt{2}$ & $\frac{1}{2}$ & 0 \\ \hline
+\end{tabular}
+\end{table}
+
+\end{document}

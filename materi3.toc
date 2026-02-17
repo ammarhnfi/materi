@@ -1,0 +1,22 @@
+\babel@toc {indonesian}{}\relax 
+\contentsline {section}{\numberline {1}Probabilitas (Probabilities)}{2}{}%
+\contentsline {subsection}{\numberline {1.1}Pengantar}{2}{}%
+\contentsline {subsection}{\numberline {1.2}Ruang Sampel (Sample Spaces)}{2}{}%
+\contentsline {subsection}{\numberline {1.3}Nilai Probabilitas}{2}{}%
+\contentsline {section}{\numberline {2}Kejadian (Events)}{3}{}%
+\contentsline {subsection}{\numberline {2.1}Definisi Kejadian}{3}{}%
+\contentsline {subsection}{\numberline {2.2}Komplemen Kejadian}{3}{}%
+\contentsline {section}{\numberline {3}Kombinasi Kejadian}{4}{}%
+\contentsline {subsection}{\numberline {3.1}Irisan (Intersection)}{4}{}%
+\contentsline {subsection}{\numberline {3.2}Kejadian Saling Lepas (Mutually Exclusive)}{4}{}%
+\contentsline {subsection}{\numberline {3.3}Persatuan (Union)}{4}{}%
+\contentsline {section}{\numberline {4}Probabilitas Bersyarat (Conditional Probability)}{5}{}%
+\contentsline {subsection}{\numberline {4.1}Definisi}{5}{}%
+\contentsline {section}{\numberline {5}Independensi Kejadian}{5}{}%
+\contentsline {section}{\numberline {6}Pohon Probabilitas & General Multiplication Law}{6}{}%
+\contentsline {subsection}{\numberline {6.1}Aturan Perkalian Umum}{6}{}%
+\contentsline {subsection}{\numberline {6.2}Pohon Probabilitas (Probability Trees)}{6}{}%
+\contentsline {section}{\numberline {7}Probabilitas Posterior (Teorema Bayes)}{7}{}%
+\contentsline {subsection}{\numberline {7.1}Partisi Ruang Sampel}{7}{}%
+\contentsline {subsection}{\numberline {7.2}Hukum Probabilitas Total}{7}{}%
+\contentsline {subsection}{\numberline {7.3}Teorema Bayes}{7}{}%
